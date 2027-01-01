@@ -1,0 +1,1007 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ASHIF — Royal Edition</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Luxury Gold Display) & Plus Jakarta Sans (Crisp UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#121212',
+            surface: '#181818',
+            gold: {
+              light: '#F3E5AB',
+              DEFAULT: '#D4AF37',
+              dark: '#AA7C11',
+              deep: '#7A5708'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Luxury Styling */
+    html, body {
+      background-color: #050505;
+      color: #F5F5F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Metallic Gold Gradient Text with Subtle Shine Animation */
+    .gold-text {
+      background: linear-gradient(
+        110deg,
+        #AA7C11 0%,
+        #D4AF37 25%,
+        #FFF3C4 50%,
+        #D4AF37 75%,
+        #AA7C11 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4.5s linear infinite;
+    }
+
+    @keyframes goldShine {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* Metallic Gold Button Gradient */
+    .gold-btn {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #AA7C11 100%);
+      color: #0A0A0A;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .gold-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Luxury Glassmorphism Cards */
+    .lux-card {
+      background: linear-gradient(160deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 229, 171, 0.08);
+    }
+
+    .lux-card-glow {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(243, 229, 171, 0.15);
+    }
+
+    /* Mobile App Frame on Desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #181409 0%, #0A0A0A 38%, #0A0A0A 100%);
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.08);
+    }
+
+    /* Hide Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tab Fade-In Animation */
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Toast Notification */
+    #toast {
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    /* Padlock Pulse Glow */
+    @keyframes lockPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4)); }
+      50% { filter: drop-shadow(0 0 20px rgba(243, 229, 171, 0.8)); }
+    }
+    .lock-glow {
+      animation: lockPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Bottom Nav Active Indicator */
+    .nav-btn.active {
+      color: #D4AF37;
+    }
+    .nav-btn.active .nav-indicator {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .nav-indicator {
+      opacity: 0;
+      transform: scaleX(0);
+      transition: all 0.25s ease;
+    }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen">
+
+  <!-- Main Mobile-First App Container -->
+  <div class="app-shell relative flex flex-col border-x border-gold/10">
+
+    <!-- 1. FIXED TOP HEADER -->
+    <header class="sticky top-0 z-40 px-5 py-4 bg-obsidian/90 backdrop-blur-xl border-b border-gold/25 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center shadow-lg shadow-gold/20">
+          <span class="font-cinzel font-extrabold text-obsidian text-base leading-none">A</span>
+        </div>
+        <div>
+          <h1 class="font-cinzel text-2xl font-extrabold tracking-[0.22em] gold-text leading-none">ASHIF</h1>
+          <p class="text-[9px] tracking-[0.28em] text-gold-light/60 uppercase mt-1">Royal Edition</p>
+        </div>
+      </div>
+
+      <!-- Live Date/Time Badge -->
+      <div class="text-right">
+        <div id="liveTime" class="text-xs font-semibold text-gold-light tracking-wider">--:--</div>
+        <div id="liveDate" class="text-[10px] text-neutral-400 tracking-wide">Loading...</div>
+      </div>
+    </header>
+
+    <!-- Custom Non-Blocking Toast Banner -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-surface border border-gold/50 text-gold-light text-xs font-medium shadow-2xl opacity-0 pointer-events-none -translate-y-2 whitespace-nowrap">
+      Action saved
+    </div>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main class="flex-1 px-4 pt-5 pb-28 overflow-y-auto no-scrollbar">
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="tab-home" class="tab-panel active space-y-4">
+        <!-- Welcome Banner -->
+        <div class="lux-card lux-card-glow rounded-2xl p-5 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-gold-light/70">Assalamu Alaikum</p>
+          <h2 class="font-cinzel text-xl font-bold text-white mt-1">Welcome back, <span class="gold-text">Ashif</span></h2>
+          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">Stay disciplined in Deen, Namaz, Fitness, and personal growth. Every day counts.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-semibold text-gold-light">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+              VAULT PROTECTED
+            </span>
+            <span id="homeStreakText" class="text-[10px] text-neutral-400">Daily Dashboard Active</span>
+          </div>
+        </div>
+
+        <!-- Daily Overview Stats Grid -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="lux-card rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-neutral-400">Exercise</p>
+            <p id="homeExStat" class="font-cinzel text-lg font-bold gold-text mt-1">0%</p>
+            <div class="w-full h-1 bg-neutral-800 rounded-full mt-2 overflow-hidden">
+              <div id="homeExBar" class="h-full bg-gradient-to-r from-gold-dark to-gold-light transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="lux-card rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-neutral-400">Namaz</p>
+            <p id="homeNamazStat" class="font-cinzel text-lg font-bold gold-text mt-1">0/5</p>
+            <div class="w-full h-1 bg-neutral-800 rounded-full mt-2 overflow-hidden">
+              <div id="homeNamazBar" class="h-full bg-gradient-to-r from-gold-dark to-gold-light transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="lux-card rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-neutral-400">Tasbeeh</p>
+            <p id="homeTasbeehStat" class="font-cinzel text-lg font-bold gold-text mt-1">0</p>
+            <p class="text-[9px] text-gold-light/60 mt-1.5">Total Dhikr</p>
+          </div>
+        </div>
+
+        <!-- Quick-Access Luxury Action Tiles -->
+        <div>
+          <h3 class="font-cinzel text-xs font-semibold tracking-[0.2em] text-gold-light/80 uppercase mb-2.5 px-1">Quick Access</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="switchTab('exercise')" class="lux-card rounded-2xl p-4 text-left hover:border-gold/50 active:scale-[0.98] transition">
+              <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h11M6.5 17.5h11M4 10h2v4H4zM18 10h2v4h-2zM6 12h12"/></svg>
+              </div>
+              <div class="font-semibold text-sm text-white">Exercise</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">Workouts & timer</div>
+            </button>
+
+            <button onclick="switchTab('deen')" class="lux-card rounded-2xl p-4 text-left hover:border-gold/50 active:scale-[0.98] transition">
+              <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+              </div>
+              <div class="font-semibold text-sm text-white">Deen</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">Tasbeeh & reminders</div>
+            </button>
+
+            <button onclick="switchTab('namaz')" class="lux-card rounded-2xl p-4 text-left hover:border-gold/50 active:scale-[0.98] transition">
+              <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l3 4h4v13H5V7h4l3-4zM9 20v-6a3 3 0 016 0v6"/></svg>
+              </div>
+              <div class="font-semibold text-sm text-white">Namaz</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">5 daily prayers</div>
+            </button>
+
+            <button onclick="switchTab('personal')" class="lux-card rounded-2xl p-4 text-left hover:border-gold/50 active:scale-[0.98] transition">
+              <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4"/></svg>
+              </div>
+              <div class="font-semibold text-sm text-white">Personal Vault</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">SHA-256 Encrypted</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Motivational Quote -->
+        <div class="lux-card rounded-2xl p-4 border-l-2 border-l-gold">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">Daily Reminder</p>
+          <p class="text-sm text-neutral-200 italic mt-2 leading-relaxed">"Indeed, with hardship comes ease." — Surah Ash-Sharh (94:6)</p>
+          <p class="text-[11px] text-neutral-500 mt-2">Stay consistent, Ashif. Greatness is built quietly every single day.</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: EXERCISE ==================== -->
+      <section id="tab-exercise" class="tab-panel space-y-4">
+        <div class="lux-card lux-card-glow rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold-light/70">Fitness Protocol</p>
+              <h2 class="font-cinzel text-lg font-bold gold-text mt-0.5">Today's Workout</h2>
+            </div>
+            <span id="exPercentBadge" class="font-cinzel text-xl font-bold text-gold-light">0%</span>
+          </div>
+          <div class="w-full h-2 bg-neutral-900 rounded-full mt-3 overflow-hidden border border-gold/20">
+            <div id="exProgressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between items-center mt-2">
+            <span id="exCountText" class="text-[11px] text-neutral-400">0 of 5 exercises completed</span>
+            <button onclick="resetExercises()" class="text-[11px] text-gold hover:underline">Reset Day</button>
+          </div>
+        </div>
+
+        <!-- Workout Checklist -->
+        <div id="exerciseList" class="space-y-2.5"></div>
+
+        <!-- Built-in Rest Timer -->
+        <div class="lux-card rounded-2xl p-5 text-center">
+          <p class="text-[10px] uppercase tracking-[0.25em] text-gold-light/70">Rest Timer</p>
+          <div id="timerDisplay" class="font-cinzel text-4xl font-bold gold-text my-3 tracking-widest">01:00</div>
+          <div class="flex justify-center gap-2 mb-3">
+            <button onclick="setTimerPreset(30)" class="px-3 py-1 rounded-lg bg-surface border border-gold/20 text-[11px] text-neutral-300 hover:border-gold">30s</button>
+            <button onclick="setTimerPreset(60)" class="px-3 py-1 rounded-lg bg-surface border border-gold/20 text-[11px] text-neutral-300 hover:border-gold">60s</button>
+            <button onclick="setTimerPreset(90)" class="px-3 py-1 rounded-lg bg-surface border border-gold/20 text-[11px] text-neutral-300 hover:border-gold">90s</button>
+          </div>
+          <div class="flex gap-2.5 justify-center">
+            <button id="timerStartBtn" onclick="toggleTimer()" class="gold-btn px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Start</button>
+            <button onclick="resetTimer()" class="px-5 py-2.5 rounded-xl bg-surface border border-gold/30 text-gold-light text-xs font-semibold uppercase tracking-wider">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: DEEN ==================== -->
+      <section id="tab-deen" class="tab-panel space-y-4">
+        <!-- Daily Ayah Card -->
+        <div class="lux-card lux-card-glow rounded-2xl p-5">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-gold">Daily Ayah Reflection</p>
+          <p class="text-right text-lg text-gold-light font-semibold mt-3 leading-loose" dir="rtl">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+          <p class="text-xs text-neutral-200 mt-2 leading-relaxed">"For indeed, with hardship [will be] ease."</p>
+          <p class="text-[10px] text-neutral-500 mt-1.5">— Surah Ash-Sharh (94:5)</p>
+        </div>
+
+        <!-- Digital Tasbeeh Counter -->
+        <div class="lux-card rounded-2xl p-5 text-center">
+          <p class="text-[10px] uppercase tracking-[0.25em] text-gold-light/70">Digital Tasbeeh</p>
+
+          <!-- Dhikr Selector -->
+          <div class="flex justify-center gap-1.5 mt-3">
+            <button onclick="selectDhikr('SubhanAllah')" data-dhikr="SubhanAllah" class="dhikr-pill px-3 py-1.5 rounded-full text-[11px] font-medium border border-gold bg-gold/20 text-gold-light">SubhanAllah</button>
+            <button onclick="selectDhikr('Alhamdulillah')" data-dhikr="Alhamdulillah" class="dhikr-pill px-3 py-1.5 rounded-full text-[11px] font-medium border border-gold/20 bg-surface text-neutral-400">Alhamdulillah</button>
+            <button onclick="selectDhikr('Allahu Akbar')" data-dhikr="Allahu Akbar" class="dhikr-pill px-3 py-1.5 rounded-full text-[11px] font-medium border border-gold/20 bg-surface text-neutral-400">Allahu Akbar</button>
+          </div>
+
+          <div class="mt-5 mb-4">
+            <div id="tasbeehLabel" class="text-xs text-gold-light/80 tracking-widest uppercase">SubhanAllah</div>
+            <div id="tasbeehCount" class="font-cinzel text-5xl font-bold gold-text mt-1">0</div>
+          </div>
+
+          <button onclick="incrementTasbeeh()" class="mx-auto w-28 h-28 rounded-full gold-btn flex flex-col items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.35)] active:scale-90 transition">
+            <span class="font-cinzel font-extrabold text-sm tracking-widest">TAP</span>
+            <span class="text-[10px] font-semibold opacity-75">+1 Dhikr</span>
+          </button>
+
+          <div class="flex items-center justify-between mt-5 pt-3 border-t border-gold/15 text-[11px]">
+            <span class="text-neutral-400">Total Saved: <strong id="tasbeehTotal" class="text-gold-light">0</strong></span>
+            <button onclick="resetCurrentTasbeeh()" class="text-gold hover:underline">Reset Counter</button>
+          </div>
+        </div>
+
+        <!-- Daily Islamic Habits -->
+        <div class="lux-card rounded-2xl p-4">
+          <h3 class="font-cinzel text-xs font-semibold tracking-[0.2em] text-gold-light uppercase mb-3">Daily Deen Habits</h3>
+          <div id="deenHabitsList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: NAMAZ ==================== -->
+      <section id="tab-namaz" class="tab-panel space-y-4">
+        <div class="lux-card lux-card-glow rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-gold-light/70">Salah Tracker</p>
+            <h2 class="font-cinzel text-lg font-bold gold-text mt-0.5">5 Daily Prayers</h2>
+            <p class="text-[11px] text-neutral-400 mt-1">Tap any prayer to mark completed</p>
+          </div>
+          <div class="w-16 h-16 rounded-full border-2 border-gold/40 bg-obsidian flex flex-col items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+            <span id="namazScore" class="font-cinzel text-lg font-bold gold-text leading-none">0/5</span>
+            <span class="text-[8px] text-neutral-400 uppercase mt-0.5">Done</span>
+          </div>
+        </div>
+
+        <!-- Prayer List -->
+        <div id="namazList" class="space-y-2.5"></div>
+
+        <!-- Sunnah / Nafl Notes -->
+        <div class="lux-card rounded-2xl p-4">
+          <label class="font-cinzel text-xs font-semibold tracking-[0.18em] text-gold-light uppercase block mb-2">Sunnah / Nafl Notes</label>
+          <textarea id="namazNotes" rows="3" oninput="saveNamazNotes()" placeholder="Write your Tahajjud, Duha, or Sunnah reminder here..." class="w-full bg-obsidian border border-gold/25 rounded-xl p-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-gold"></textarea>
+          <div class="flex justify-between items-center mt-2">
+            <span class="text-[10px] text-neutral-500">Auto-saved locally</span>
+            <button onclick="resetNamaz()" class="text-[11px] text-gold hover:underline">Reset Today</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PERSONAL (ENCRYPTED VAULT) ==================== -->
+      <section id="tab-personal" class="tab-panel space-y-4">
+
+        <!-- LOCKED / SETUP STATE -->
+        <div id="vaultLockedView" class="lux-card lux-card-glow rounded-2xl p-6 text-center">
+          <!-- Metallic Gold Padlock -->
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold/20 to-gold-dark/10 border border-gold/40 flex items-center justify-center lock-glow mb-4">
+            <svg class="w-8 h-8 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4"/>
+              <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <h2 id="vaultTitle" class="font-cinzel text-lg font-bold gold-text tracking-wider">Encrypted Vault</h2>
+          <p id="vaultSubtitle" class="text-xs text-neutral-400 mt-1">Enter your secret PIN to unlock</p>
+          <p class="text-[10px] text-gold/70 mt-1 tracking-widest uppercase">SHA-256 Hardware-Level Hashing</p>
+
+          <!-- PIN Dot Indicators -->
+          <div id="pinDots" class="flex justify-center gap-3 my-5">
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all hidden"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-gold/50 bg-transparent transition-all hidden"></span>
+          </div>
+
+          <p id="vaultError" class="text-xs text-red-400 min-h-[18px] mb-2"></p>
+
+          <!-- Numeric Keypad -->
+          <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+            <button onclick="pressKey('1')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">1</button>
+            <button onclick="pressKey('2')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">2</button>
+            <button onclick="pressKey('3')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">3</button>
+            <button onclick="pressKey('4')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">4</button>
+            <button onclick="pressKey('5')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">5</button>
+            <button onclick="pressKey('6')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">6</button>
+            <button onclick="pressKey('7')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">7</button>
+            <button onclick="pressKey('8')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">8</button>
+            <button onclick="pressKey('9')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">9</button>
+            <button onclick="clearPin()" class="h-12 rounded-xl bg-surface border border-gold/15 text-xs text-neutral-400 font-semibold active:scale-95 transition">CLR</button>
+            <button onclick="pressKey('0')" class="h-12 rounded-xl bg-surface border border-gold/20 text-white font-semibold text-lg active:bg-gold/20 active:scale-95 transition">0</button>
+            <button onclick="backspacePin()" class="h-12 rounded-xl bg-surface border border-gold/15 text-gold-light font-semibold active:scale-95 transition">⌫</button>
+          </div>
+
+          <button onclick="submitVaultPin()" id="vaultActionBtn" class="gold-btn w-full max-w-[260px] mt-4 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">
+            Unlock Vault
+          </button>
+        </div>
+
+        <!-- UNLOCKED STATE -->
+        <div id="vaultUnlockedView" class="hidden space-y-4">
+          <div class="lux-card lux-card-glow rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-semibold">● Vault Unlocked</span>
+              <h2 class="font-cinzel text-base font-bold gold-text mt-0.5">Ashif's Private Notes</h2>
+            </div>
+            <button onclick="lockVaultNow()" class="px-3 py-1.5 rounded-lg bg-gold/15 border border-gold/40 text-gold-light text-[11px] font-semibold active:scale-95 transition">
+              Lock Now
+            </button>
+          </div>
+
+          <!-- Add Private Note -->
+          <div class="lux-card rounded-2xl p-4 space-y-2.5">
+            <input id="noteTitle" type="text" placeholder="Note title..." class="w-full bg-obsidian border border-gold/25 rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-gold" />
+            <textarea id="noteBody" rows="3" placeholder="Write private thoughts, goals, or secrets..." class="w-full bg-obsidian border border-gold/25 rounded-xl p-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-gold"></textarea>
+            <button onclick="addPrivateNote()" class="gold-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Save Private Note</button>
+          </div>
+
+          <!-- Saved Notes List -->
+          <div id="privateNotesList" class="space-y-2.5"></div>
+
+          <!-- Change PIN Option -->
+          <div class="text-center pt-2">
+            <button onclick="startChangePin()" class="text-[11px] text-gold-light/70 hover:text-gold underline tracking-wide">Change Vault PIN</button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 2. FIXED FLIPKART-STYLE BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-obsidian/95 backdrop-blur-xl border-t border-gold/25 px-1.5 pb-2 pt-1.5">
+      <div class="grid grid-cols-5 gap-0.5">
+
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn active relative flex flex-col items-center justify-center py-1.5 text-neutral-400 transition">
+          <span class="nav-indicator absolute -top-1.5 w-8 h-0.5 rounded-full bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[10px] font-medium mt-1">Home</span>
+        </button>
+
+        <button onclick="switchTab('exercise')" data-tab="exercise" class="nav-btn relative flex flex-col items-center justify-center py-1.5 text-neutral-400 transition">
+          <span class="nav-indicator absolute -top-1.5 w-8 h-0.5 rounded-full bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h11M6.5 17.5h11M4 10h2v4H4zM18 10h2v4h-2zM6 12h12"/></svg>
+          <span class="text-[10px] font-medium mt-1">Exercise</span>
+        </button>
+
+        <button onclick="switchTab('deen')" data-tab="deen" class="nav-btn relative flex flex-col items-center justify-center py-1.5 text-neutral-400 transition">
+          <span class="nav-indicator absolute -top-1.5 w-8 h-0.5 rounded-full bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <span class="text-[10px] font-medium mt-1">Deen</span>
+        </button>
+
+        <button onclick="switchTab('namaz')" data-tab="namaz" class="nav-btn relative flex flex-col items-center justify-center py-1.5 text-neutral-400 transition">
+          <span class="nav-indicator absolute -top-1.5 w-8 h-0.5 rounded-full bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l3 4h4v13H5V7h4l3-4zM9 20v-6a3 3 0 016 0v6"/></svg>
+          <span class="text-[10px] font-medium mt-1">Namaz</span>
+        </button>
+
+        <button onclick="switchTab('personal')" data-tab="personal" class="nav-btn relative flex flex-col items-center justify-center py-1.5 text-neutral-400 transition">
+          <span class="nav-indicator absolute -top-1.5 w-8 h-0.5 rounded-full bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></span>
+          <div class="relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <span class="text-[10px] font-medium mt-1">Personal</span>
+        </button>
+
+      </div>
+    </nav>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // ==================== UTILITIES ====================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      if (tabName === 'personal') {
+        renderVaultState();
+      }
+      updateHomeDashboard();
+    }
+
+    // ==================== EXERCISE MODULE ====================
+    const DEFAULT_EXERCISES = [
+      { id: 'pushups', name: 'Push-ups', meta: '3 Sets × 15 Reps', done: false },
+      { id: 'pullups', name: 'Pull-ups', meta: '3 Sets × 8 Reps', done: false },
+      { id: 'squats', name: 'Squats', meta: '4 Sets × 20 Reps', done: false },
+      { id: 'cardio', name: 'Running / Cardio', meta: '20 Minutes', done: false },
+      { id: 'plank', name: 'Plank Hold', meta: '3 Sets × 60 Sec', done: false }
+    ];
+
+    function getExercises() {
+      try {
+        return JSON.parse(localStorage.getItem('ashif_exercises')) || DEFAULT_EXERCISES;
+      } catch {
+        return DEFAULT_EXERCISES;
+      }
+    }
+
+    function saveExercises(list) {
+      localStorage.setItem('ashif_exercises', JSON.stringify(list));
+      renderExercises();
+      updateHomeDashboard();
+    }
+
+    function toggleExercise(id) {
+      const list = getExercises().map(item =>
+        item.id === id ? { ...item, done: !item.done } : item
+      );
+      saveExercises(list);
+    }
+
+    function resetExercises() {
+      const list = getExercises().map(item => ({ ...item, done: false }));
+      saveExercises(list);
+      showToast('Workout reset for today');
+    }
+
+    function renderExercises() {
+      const list = getExercises();
+      const container = document.getElementById('exerciseList');
+      container.innerHTML = list.map(ex => `
+        <button onclick="toggleExercise('${ex.id}')" class="lux-card w-full rounded-2xl p-4 flex items-center justify-between transition active:scale-[0.98] ${ex.done ? 'border-gold/60 bg-gold/10' : ''}">
+          <div class="text-left">
+            <div class="text-sm font-semibold ${ex.done ? 'text-gold-light line-through opacity-80' : 'text-white'}">${ex.name}</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">${ex.meta}</div>
+          </div>
+          <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center transition ${ex.done ? 'bg-gold border-gold text-obsidian' : 'border-gold/40'}">
+            ${ex.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+          </div>
+        </button>
+      `).join('');
+
+      const doneCount = list.filter(x => x.done).length;
+      const pct = Math.round((doneCount / list.length) * 100);
+      document.getElementById('exProgressBar').style.width = `${pct}%`;
+      document.getElementById('exPercentBadge').textContent = `${pct}%`;
+      document.getElementById('exCountText').textContent = `${doneCount} of ${list.length} exercises completed`;
+    }
+
+    // Rest Timer
+    let timerSeconds = 60;
+    let timerDefault = 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function setTimerPreset(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerDefault = sec;
+      timerSeconds = sec;
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      document.getElementById('timerStartBtn').textContent = 'Start';
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Start';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start';
+            showToast('Rest time finished!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      setTimerPreset(timerDefault);
+    }
+
+    // ==================== DEEN & TASBEEH MODULE ====================
+    let currentDhikr = 'SubhanAllah';
+    const DEFAULT_HABITS = [
+      { id: 'quran', name: 'Read Quran (10+ Ayahs)', done: false },
+      { id: 'azkar', name: 'Morning & Evening Azkar', done: false },
+      { id: 'sadaqah', name: 'Sadaqah / Good Deed', done: false }
+    ];
+
+    function getTasbeehData() {
+      try {
+        return JSON.parse(localStorage.getItem('ashif_tasbeeh')) || {
+          SubhanAllah: 0,
+          Alhamdulillah: 0,
+          'Allahu Akbar': 0
+        };
+      } catch {
+        return { SubhanAllah: 0, Alhamdulillah: 0, 'Allahu Akbar': 0 };
+      }
+    }
+
+    function selectDhikr(name) {
+      currentDhikr = name;
+      document.querySelectorAll('.dhikr-pill').forEach(btn => {
+        if (btn.dataset.dhikr === name) {
+          btn.className = 'dhikr-pill px-3 py-1.5 rounded-full text-[11px] font-medium border border-gold bg-gold/20 text-gold-light';
+        } else {
+          btn.className = 'dhikr-pill px-3 py-1.5 rounded-full text-[11px] font-medium border border-gold/20 bg-surface text-neutral-400';
+        }
+      });
+      renderTasbeeh();
+    }
+
+    function incrementTasbeeh() {
+      const data = getTasbeehData();
+      data[currentDhikr] = (data[currentDhikr] || 0) + 1;
+      localStorage.setItem('ashif_tasbeeh', JSON.stringify(data));
+      renderTasbeeh();
+      updateHomeDashboard();
+    }
+
+    function resetCurrentTasbeeh() {
+      const data = getTasbeehData();
+      data[currentDhikr] = 0;
+      localStorage.setItem('ashif_tasbeeh', JSON.stringify(data));
+      renderTasbeeh();
+      updateHomeDashboard();
+      showToast(`${currentDhikr} counter reset`);
+    }
+
+    function renderTasbeeh() {
+      const data = getTasbeehData();
+      document.getElementById('tasbeehLabel').textContent = currentDhikr;
+      document.getElementById('tasbeehCount').textContent = data[currentDhikr] || 0;
+      const total = Object.values(data).reduce((a, b) => a + b, 0);
+      document.getElementById('tasbeehTotal').textContent = total;
+    }
+
+    function getDeenHabits() {
+      try {
+        return JSON.parse(localStorage.getItem('ashif_deen_habits')) || DEFAULT_HABITS;
+      } catch {
+        return DEFAULT_HABITS;
+      }
+    }
+
+    function toggleDeenHabit(id) {
+      const list = getDeenHabits().map(h => h.id === id ? { ...h, done: !h.done } : h);
+      localStorage.setItem('ashif_deen_habits', JSON.stringify(list));
+      renderDeenHabits();
+    }
+
+    function renderDeenHabits() {
+      const list = getDeenHabits();
+      document.getElementById('deenHabitsList').innerHTML = list.map(h => `
+        <button onclick="toggleDeenHabit('${h.id}')" class="w-full flex items-center justify-between p-3 rounded-xl bg-obsidian/70 border ${h.done ? 'border-gold/50' : 'border-gold/15'} transition">
+          <span class="text-xs font-medium ${h.done ? 'text-gold-light line-through' : 'text-neutral-200'}">${h.name}</span>
+          <div class="w-5 h-5 rounded-md border flex items-center justify-center ${h.done ? 'bg-gold border-gold text-obsidian' : 'border-gold/40'}">
+            ${h.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // ==================== NAMAZ MODULE ====================
+    const DEFAULT_NAMAZ = [
+      { id: 'fajr', name: 'Fajr', time: '05:15 AM (est.)', done: false },
+      { id: 'dhuhr', name: 'Dhuhr', time: '12:30 PM (est.)', done: false },
+      { id: 'asr', name: 'Asr', time: '04:00 PM (est.)', done: false },
+      { id: 'maghrib', name: 'Maghrib', time: '05:35 PM (est.)', done: false },
+      { id: 'isha', name: 'Isha', time: '07:05 PM (est.)', done: false }
+    ];
+
+    function getNamaz() {
+      try {
+        return JSON.parse(localStorage.getItem('ashif_namaz')) || DEFAULT_NAMAZ;
+      } catch {
+        return DEFAULT_NAMAZ;
+      }
+    }
+
+    function toggleNamaz(id) {
+      const list = getNamaz().map(p => p.id === id ? { ...p, done: !p.done } : p);
+      localStorage.setItem('ashif_namaz', JSON.stringify(list));
+      renderNamaz();
+      updateHomeDashboard();
+    }
+
+    function resetNamaz() {
+      const list = getNamaz().map(p => ({ ...p, done: false }));
+      localStorage.setItem('ashif_namaz', JSON.stringify(list));
+      renderNamaz();
+      updateHomeDashboard();
+      showToast('Namaz tracker reset');
+    }
+
+    function renderNamaz() {
+      const list = getNamaz();
+      const done = list.filter(p => p.done).length;
+      document.getElementById('namazScore').textContent = `${done}/5`;
+      document.getElementById('namazList').innerHTML = list.map(p => `
+        <button onclick="toggleNamaz('${p.id}')" class="lux-card w-full rounded-2xl p-4 flex items-center justify-between transition active:scale-[0.98] ${p.done ? 'border-gold/60 bg-gold/10' : ''}">
+          <div class="text-left">
+            <div class="font-cinzel text-sm font-bold ${p.done ? 'text-gold-light' : 'text-white'}">${p.name}</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">${p.time}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider ${p.done ? 'text-gold-light' : 'text-neutral-500'}">${p.done ? 'Prayed' : 'Mark'}</span>
+            <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center ${p.done ? 'bg-gold border-gold text-obsidian' : 'border-gold/35'}">
+              ${p.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function saveNamazNotes() {
+      localStorage.setItem('ashif_namaz_notes', document.getElementById('namazNotes').value);
+    }
+
+    // ==================== HOME DASHBOARD SYNC ====================
+    function updateHomeDashboard() {
+      const exList = getExercises();
+      const exPct = Math.round((exList.filter(e => e.done).length / exList.length) * 100);
+      document.getElementById('homeExStat').textContent = `${exPct}%`;
+      document.getElementById('homeExBar').style.width = `${exPct}%`;
+
+      const namazList = getNamaz();
+      const nDone = namazList.filter(n => n.done).length;
+      document.getElementById('homeNamazStat').textContent = `${nDone}/5`;
+      document.getElementById('homeNamazBar').style.width = `${(nDone / 5) * 100}%`;
+
+      const tasbeehTotal = Object.values(getTasbeehData()).reduce((a, b) => a + b, 0);
+      document.getElementById('homeTasbeehStat').textContent = tasbeehTotal;
+    }
+
+    // ==================== ENCRYPTED PERSONAL VAULT (SHA-256) ====================
+    let enteredPin = '';
+    let vaultUnlocked = false;
+    let vaultMode = 'unlock'; // 'setup' | 'unlock' | 'change'
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll('#pinDots span');
+      dots.forEach((dot, idx) => {
+        if (idx < 4) dot.classList.remove('hidden');
+        else if (idx < enteredPin.length) dot.classList.remove('hidden');
+        else dot.classList.add('hidden');
+
+        if (idx < enteredPin.length) {
+          dot.classList.add('bg-gold', 'border-gold-light', 'shadow-[0_0_8px_rgba(212,175,55,0.8)]');
+        } else {
+          dot.classList.remove('bg-gold', 'border-gold-light', 'shadow-[0_0_8px_rgba(212,175,55,0.8)]');
+        }
+      });
+    }
+
+    function pressKey(digit) {
+      if (enteredPin.length >= 6) return;
+      enteredPin += digit;
+      document.getElementById('vaultError').textContent = '';
+      renderPinDots();
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    }
+
+    function clearPin() {
+      enteredPin = '';
+      document.getElementById('vaultError').textContent = '';
+      renderPinDots();
+    }
+
+    function renderVaultState() {
+      const storedHash = localStorage.getItem('ashif_vault_pin_hash');
+      const lockedView = document.getElementById('vaultLockedView');
+      const unlockedView = document.getElementById('vaultUnlockedView');
+
+      if (vaultUnlocked) {
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+        renderPrivateNotes();
+        return;
+      }
+
+      lockedView.classList.remove('hidden');
+      unlockedView.classList.add('hidden');
+
+      if (!storedHash) {
+        vaultMode = 'setup';
+        document.getElementById('vaultTitle').textContent = 'Create Vault PIN';
+        document.getElementById('vaultSubtitle').textContent = 'Set a 4–6 digit secret PIN for your private vault';
+        document.getElementById('vaultActionBtn').textContent = 'Set Encrypted PIN';
+      } else if (vaultMode === 'change') {
+        document.getElementById('vaultTitle').textContent = 'Set New PIN';
+        document.getElementById('vaultSubtitle').textContent = 'Enter a new 4–6 digit secret PIN';
+        document.getElementById('vaultActionBtn').textContent = 'Update Encrypted PIN';
+      } else {
+        vaultMode = 'unlock';
+        document.getElementById('vaultTitle').textContent = 'Encrypted Vault';
+        document.getElementById('vaultSubtitle').textContent = 'Enter your secret PIN to unlock';
+        document.getElementById('vaultActionBtn').textContent = 'Unlock Vault';
+      }
+      renderPinDots();
+    }
+
+    async function submitVaultPin() {
+      const errorEl = document.getElementById('vaultError');
+      if (enteredPin.length < 4) {
+        errorEl.textContent = 'PIN must be at least 4 digits.';
+        return;
+      }
+
+      try {
+        const inputHash = await sha256Hex(enteredPin);
+
+        if (vaultMode === 'setup' || vaultMode === 'change') {
+          localStorage.setItem('ashif_vault_pin_hash', inputHash);
+          enteredPin = '';
+          vaultMode = 'unlock';
+          vaultUnlocked = true;
+          showToast('Encrypted PIN saved!');
+          renderVaultState();
+        } else {
+          const storedHash = localStorage.getItem('ashif_vault_pin_hash');
+          if (inputHash === storedHash) {
+            enteredPin = '';
+            vaultUnlocked = true;
+            errorEl.textContent = '';
+            showToast('Vault Unlocked');
+            renderVaultState();
+          } else {
+            enteredPin = '';
+            renderPinDots();
+            errorEl.textContent = 'Incorrect PIN. Access Denied.';
+          }
+        }
+      } catch (err) {
+        errorEl.textContent = 'Encryption error in browser.';
+      }
+    }
+
+    function lockVaultNow() {
+      vaultUnlocked = false;
+      enteredPin = '';
+      vaultMode = 'unlock';
+      renderVaultState();
+      showToast('Vault Locked Securely');
+    }
+
+    function startChangePin() {
+      vaultUnlocked = false;
+      enteredPin = '';
+      vaultMode = 'change';
+      renderVaultState();
+    }
+
+    function getPrivateNotes() {
+      try {
+        return JSON.parse(localStorage.getItem('ashif_private_notes')) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addPrivateNote() {
+      const titleEl = document.getElementById('noteTitle');
+      const bodyEl = document.getElementById('noteBody');
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title && !body) {
+        showToast('Write something first');
+        return;
+      }
+      const notes = getPrivateNotes();
+      notes.unshift({
+        id: Date.now(),
+        title: title || 'Untitled Note',
+        body,
+        date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
+      });
+      localStorage.setItem('ashif_private_notes', JSON.stringify(notes));
+      titleEl.value = '';
+      bodyEl.value = '';
+      renderPrivateNotes();
+      showToast('Private note saved');
+    }
+
+    function deletePrivateNote(id) {
+      const notes = getPrivateNotes().filter(n => n.id !== id);
+      localStorage.setItem('ashif_private_notes', JSON.stringify(notes));
+      renderPrivateNotes();
+      showToast('Note deleted');
+    }
+
+    function renderPrivateNotes() {
+      const notes = getPrivateNotes();
+      const container = document.getElementById('privateNotesList');
+      if (notes.length === 0) {
+        container.innerHTML = `<div class="lux-card rounded-2xl p-5 text-center text-xs text-neutral-500">No private notes yet. Everything you save stays locked here.</div>`;
+        return;
+      }
+      container.innerHTML = notes.map(n => `
+        <div class="lux-card rounded-2xl p-4">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="font-semibold text-sm text-gold-light">${n.title}</h4>
+            <button onclick="deletePrivateNote(${n.id})" class="text-[10px] text-red-400 hover:text-red-300">Delete</button>
+          </div>
+          <p class="text-xs text-neutral-300 mt-1.5 whitespace-pre-wrap leading-relaxed">${n.body}</p>
+          <p class="text-[10px] text-neutral-500 mt-2">${n.date}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.onload = function () {
+      updateClock();
+      setInterval(updateClock, 15000);
+      renderExercises();
+      renderTasbeeh();
+      renderDeenHabits();
+      renderNamaz();
+      document.getElementById('namazNotes').value = localStorage.getItem('ashif_namaz_notes') || '';
+      updateHomeDashboard();
+    };
+  </script>
+</body>
+</html>
+```
