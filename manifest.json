@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Ashif.os",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Ashif os",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
